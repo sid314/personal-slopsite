@@ -1,3 +1,4 @@
+import { emailLink, socialProfiles } from "../data/contact";
 import { Mail } from "lucide-react";
 
 export default function Footer() {
@@ -27,17 +28,17 @@ export default function Footer() {
             <p className="font-medium text-sm leading-relaxed">
               "Dear Editor, <br />
               <br />
-              I'm looking for an engineer who can debug race conditions without
-              losing their mind. Do you know anyone?"
+              My STM32 talks to the Pi just fine until I plug in the logic analyzer.
+              Can I write to the author?"
               <br />
               <span className="font-bold block mt-2 text-right">
-                — A. Recruiter
+                — A puzzled reader
               </span>
             </p>
           </div>
 
           <a
-            href="mailto:your@email.com"
+            href={emailLink}
             className="group flex items-center justify-between border-2 border-black bg-white p-3 hover:bg-black hover:text-white transition-colors cursor-pointer shadow-[4px_4px_0px_black] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_black]"
           >
             <span className="font-black uppercase">Send a Letter</span>
@@ -64,7 +65,7 @@ export default function Footer() {
             </h5>
 
             <p className="leading-relaxed opacity-80 mb-4 columns-1 md:columns-2 gap-8">
-              <strong>PUBLISHED BY:</strong> Abdullah Engineering Ltd. <br />
+              <strong>PUBLISHED BY:</strong> Abdullah Ahmad Siddiqui <br />
               <strong>INKER:</strong> Tailwind CSS v4. <br />
               <strong>PENCILLER:</strong> React & Vite. <br />
               <strong>LETTERER:</strong> Framer Motion. <br />
@@ -83,9 +84,9 @@ export default function Footer() {
             <div className="border-t-2 border-black pt-4 flex flex-wrap gap-4 font-bold text-[10px] uppercase tracking-widest text-gray-500">
               <span>© 2026 Abdullah</span>
               <span>•</span>
-              <span>Printed in Vercel</span>
+              <span>Aligarh, India</span>
               <span>•</span>
-              <span>Est. 199X</span>
+              <span>First printing</span>
             </div>
           </div>
         </div>
@@ -95,13 +96,10 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto mt-12 pt-6 border-t-4 border-black flex flex-col md:flex-row justify-between items-end gap-6">
         {/* Social Icons */}
         <div className="flex gap-4">
-          {[
-            { icon: "devicon-github-original", href: "https://github.com" },
-            { icon: "devicon-linkedin-plain", href: "https://linkedin.com" },
-            { icon: "devicon-twitter-original", href: "#" },
-          ].map((social, i) => (
+          {socialProfiles.map((social) => (
             <a
-              key={i}
+              key={social.label}
+              aria-label={social.label}
               href={social.href}
               className="text-2xl hover:scale-125 transition-transform text-black"
             >

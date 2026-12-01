@@ -31,32 +31,22 @@ export default function StoryPage({
         </div>
       </div>
 
-      {/* 2. The "Action Shot" (Image) */}
-      <div className="relative border-4 border-black h-64 md:h-80 overflow-hidden mb-6 group bg-gray-200">
-        {/* Halftone Overlay Effect */}
+      <div className={`relative flex items-center gap-4 border-4 border-black p-4 mb-6 ${data.color}`}>
         <div className="absolute inset-0 bg-[radial-gradient(circle,black_1px,transparent_1px)] bg-[length:4px_4px] opacity-20 pointer-events-none z-10" />
 
-        <img
-          src={data.image}
-          alt={data.title}
-          className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
-        />
-
-        {/* Title Badge overlaying image */}
-        <div
-          className={`absolute bottom-0 left-0 ${data.color} text-white px-4 py-2 border-t-4 border-r-4 border-black font-black text-2xl uppercase italic z-20`}
-        >
+        <data.icon aria-hidden="true" className="relative z-10 shrink-0 w-12 h-12 bg-white border-2 border-black p-2 -rotate-2" />
+        <h3 className="relative z-10 bg-paper text-black px-2 py-1 border-2 border-black font-black text-2xl uppercase italic leading-none">
           {data.title}
-        </div>
+        </h3>
       </div>
 
       {/* 3. The Story Text */}
       <div className="space-y-4">
         <div className="flex items-center gap-3">
           <div className="h-1 w-8 bg-black"></div>
-          <h3 className="font-black text-xl uppercase">
+          <p className="font-black text-xl uppercase">
             {data.role} <span className="text-gray-400">@</span> {data.company}
-          </h3>
+          </p>
         </div>
 
         {/* Comic Narrative Box */}

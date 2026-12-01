@@ -1,3 +1,4 @@
+import { emailLink } from "../data/contact";
 import { Megaphone, Star } from "lucide-react";
 
 export default function ComicAuthorFooter() {
@@ -8,23 +9,21 @@ export default function ComicAuthorFooter() {
         {/* HEADER */}
         <div className="inline-block bg-comic-yellow border-4 border-black px-6 py-2 transform -rotate-2 mb-8 shadow-[8px_8px_0px_black]">
           <h3 className="text-2xl md:text-4xl font-black uppercase italic tracking-tighter">
-            Will Our Hero Find A Team?
+            Who’s got the next case?
           </h3>
         </div>
 
         <div className="bg-white border-4 border-black p-8 md:p-12 shadow-[12px_12px_0px_rgba(0,0,0,0.4)] relative">
           {/* "Meanwhile" Box */}
           <div className="absolute -top-5 -left-4 bg-comic-red text-white border-2 border-black px-4 py-1 font-black uppercase text-sm rotate-[-5deg]">
-            Meanwhile, at your office...
+            Meanwhile, back at the lab…
           </div>
 
           <p className="font-bold text-lg md:text-2xl mb-12 leading-tight">
-            "The code is written. The registers are set. <br /> All that's
-            missing is the{" "}
-            <span className="text-comic-red underline decoration-4 underline-offset-4">
-              green light
-            </span>{" "}
-            from Headquarters!"
+            Our hero has a logic analyzer, a notebook full of underwater images,
+            and room for one more issue. This time he’s looking for a research
+            internship. Got an embedded systems or underwater perception mystery
+            at your lab?
           </p>
 
           {/* THE ACTION BURST BUTTON */}
@@ -35,12 +34,12 @@ export default function ComicAuthorFooter() {
 
             {/* The Button Itself */}
             <a
-              href="mailto:your@email.com"
+              href={emailLink}
               className="relative z-10 block bg-comic-red text-white border-4 border-black px-8 py-4 font-black text-2xl uppercase italic transform -skew-x-6 hover:translate-y-[-4px] active:translate-y-[2px] transition-all"
             >
               <span className="flex items-center gap-3 drop-shadow-md">
                 <Megaphone size={32} className="rotate-[-15deg]" />
-                Hire Me Now!
+                Write to Abdullah
               </span>
             </a>
           </div>
@@ -59,7 +58,7 @@ export default function ComicAuthorFooter() {
             </span>
           </div>
           <span className="font-mono text-sm md:text-lg text-comic-yellow">
-            "THE TECHNICAL INTERVIEW!"
+            "THE INTERNSHIP ISSUE"
           </span>
           <span className="text-xs font-bold bg-white text-black px-2 py-1 rounded">
             ON STANDS SOON

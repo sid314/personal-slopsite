@@ -1,34 +1,10 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Cpu, Zap, Shield, Brain } from "lucide-react";
+import { ArrowLeft, Cpu, Zap, Shield } from "lucide-react";
+import Workbench from "./components/Workbench";
 import StoryReader from "./components/StoryReader";
-import AboutFooter from "./components/AboutFooter"; // <--- Import
-// --- Components ---
-const StatBar = ({
-  label,
-  value,
-  color,
-}: {
-  label: string;
-  value: number;
-  color: string;
-}) => (
-  <div className="mb-3">
-    <div className="flex justify-between text-xs font-black uppercase mb-1">
-      <span>{label}</span>
-      <span>{value}/100</span>
-    </div>
-    <div className="h-4 border-2 border-black bg-white p-0.5">
-      <motion.div
-        initial={{ width: 0 }}
-        whileInView={{ width: `${value}%` }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, delay: 0.5 }}
-        className={`h-full ${color}`}
-      />
-    </div>
-  </div>
-);
+import AboutFooter from "./components/AboutFooter";
+import { socialProfiles } from "./data/contact";
 
 export default function About() {
   return (
@@ -63,7 +39,7 @@ export default function About() {
             SECRET ORIGIN STORY
           </div>
           <h1 className="text-6xl md:text-8xl font-black uppercase italic leading-[0.85] text-black drop-shadow-[3px_3px_0px_white]">
-            The <br /> Engineer
+            Behind <br /> the Mask
           </h1>
         </motion.div>
       </header>
@@ -83,27 +59,18 @@ export default function About() {
               <div className="absolute inset-0 opacity-20 bg-[linear-gradient(45deg,black_25%,transparent_25%,transparent_50%,black_50%,black_75%,transparent_75%,transparent)] bg-[length:20px_20px]" />
             </div>
             <div className="text-center">
-              <h2 className="font-black text-2xl uppercase">Abdullah</h2>
+              <h2 className="font-black text-2xl uppercase">Abdullah Ahmad Siddiqui</h2>
               <p className="font-mono text-xs font-bold bg-black text-white inline-block px-2">
-                LVL 24 TECHNOMANCER
+                COMPUTER ENGINEERING · ZHCET, AMU
               </p>
 
               {/* FIXED: Using Devicons classes instead of BrandIcons.tsx */}
               <div className="flex justify-center gap-4 mt-4">
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  className="hover:opacity-70 transition-opacity"
-                >
-                  <i className="devicon-github-original text-2xl"></i>
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  className="hover:opacity-70 transition-opacity"
-                >
-                  <i className="devicon-linkedin-plain text-blue-700 text-2xl"></i>
-                </a>
+                {socialProfiles.map(({ label, href, icon }) => (
+                  <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer" className="hover:opacity-70 transition-opacity">
+                    <i className={`${icon} text-2xl`} />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
@@ -111,13 +78,13 @@ export default function About() {
           {/* Power Stats */}
           <div className="bg-white border-2 border-black p-6 shadow-[6px_6px_0px_0px_black]">
             <h3 className="font-black text-xl mb-4 border-b-2 border-black pb-2 flex items-center gap-2">
-              <Zap size={20} className="fill-comic-yellow text-black" /> POWER
-              LEVELS
+              <Zap size={20} className="fill-comic-yellow text-black" /> TROPHY SHELF
             </h3>
-            <StatBar label="Embedded C" value={95} color="bg-comic-red" />
-            <StatBar label="RTOS Arch" value={88} color="bg-comic-blue" />
-            <StatBar label="Debugging" value={92} color="bg-comic-green" />
-            <StatBar label="Caffeine" value={100} color="bg-comic-purple" />
+            <ul className="space-y-2 font-mono text-sm">
+              <li><strong>MTS Nanda Award 2025</strong> · Team award, MTS-AUV ZHCET</li>
+              <li><strong>Vercera Game Jam</strong> · 1st place</li>
+              <li><strong>GDGC Winter of Code</strong> · 2nd place and Best Freshers Team</li>
+            </ul>
           </div>
         </div>
 
@@ -126,28 +93,13 @@ export default function About() {
           {/* Narration Box 1 */}
           <div className="bg-gray-50 border-2 border-black p-6 relative">
             <div className="absolute -top-3 left-6 bg-comic-yellow px-2 font-black text-xs border-2 border-black">
-              PANEL 1: THE BEGINNING
+              PANEL 1: ALIGARH, INDIA
             </div>
             <p className="font-medium text-lg leading-relaxed">
-              "It started with a single blinking LED. While others played with
-              high-level abstractions, I was drawn to the{" "}
-              <span className="font-black bg-comic-yellow px-1 border border-black">
-                metal
-              </span>
-              . I wanted to know what happened in the registers. I wanted to
-              control the electrons myself."
+              I’m studying Computer Engineering at Zakir Husain College of Engineering
+              and Technology. At SS AMU SAT, I debug communication between payload
+              boards. At MTS-AUV, I work with images taken underwater.
             </p>
-          </div>
-
-          {/* Narration Box 2 */}
-          <div className="bg-comic-blue text-white border-2 border-black p-6 shadow-[6px_6px_0px_0px_black] transform rotate-1 hover:rotate-0 transition-transform">
-            <div className="flex gap-4 items-start">
-              <Brain size={32} className="shrink-0" />
-              <p className="font-bold text-lg leading-tight italic">
-                "My mission? To build systems so efficient, so optimized, that
-                they run on sheer willpower and a watch battery."
-              </p>
-            </div>
           </div>
 
           {/* "Gadgets" / Skills List */}
@@ -157,12 +109,10 @@ export default function About() {
             </h3>
             <div className="grid grid-cols-2 gap-3">
               {[
-                "STM32F4",
-                "FreeRTOS",
-                "Neovim",
-                "Oscilloscopes",
-                "Logic Analyzers",
-                "Git",
+                "Embedded C / C++", "Python / Go", "STM32 / ESP32",
+                "Raspberry Pi CM4 / Pico", "CAN / UART / RS485", "HackRF / RTL-SDR",
+                "OpenCV / COLMAP", "NeRF / Gaussian Splatting", "ROS / ArduPilot",
+                "Linux / FreeBSD / NuttX", "Neovim / tmux", "Oscilloscopes",
               ].map((tech) => (
                 <div
                   key={tech}
@@ -176,7 +126,7 @@ export default function About() {
         </div>
       </div>
 
-      {/* 4. TIMELINE READER SECTION */}
+      <Workbench />
       <div className="relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black text-white px-6 py-2 font-black uppercase text-xl border-2 border-white rotate-[-2deg] shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)] z-10">
           The Timeline

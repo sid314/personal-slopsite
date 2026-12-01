@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Cpu, Mail, Star } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -7,24 +8,7 @@ import ComicCover from "../components/ComicCover";
 import Barcode from "../components/Barcode";
 import { PROJECTS } from "../data/projects";
 
-// --- GLOBAL CONFIG ---
-const SOCIAL_LINKS = [
-  {
-    type: "devicon",
-    iconClass: "devicon-github-original text-black",
-    href: "https://github.com",
-  },
-  {
-    type: "devicon",
-    iconClass: "devicon-linkedin-plain text-black",
-    href: "https://linkedin.com",
-  },
-  {
-    type: "lucide",
-    icon: Mail,
-    href: "mailto:you@example.com",
-  },
-];
+import { emailLink, socialProfiles } from "../data/contact";
 
 export default function Home() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -46,7 +30,7 @@ export default function Home() {
           </div>
 
           <h2 className="text-6xl md:text-8xl font-black mb-6 leading-[0.9] drop-shadow-sm text-black uppercase transform -skew-x-3">
-            Man Vs <br />{" "}
+            Man vs. <br />{" "}
             <span
               className="text-comic-blue text-stroke-2"
               style={{ WebkitTextStroke: "2px black" }}
@@ -56,33 +40,31 @@ export default function Home() {
           </h2>
 
           <p className="text-xl font-bold text-gray-700 mb-8 max-w-md border-l-8 border-comic-yellow pl-4">
-            "He writes code that hits harder than a freight train!" <br />
-            <span className="text-sm text-gray-400 font-medium">
-              — The Daily Planet
-            </span>
+            Starring Abdullah Ahmad Siddiqui, Computer Engineering student at AMU.
+            In this issue: two payload boards, one serial line, and exactly
+            32 microseconds to get the message across.
           </p>
 
-          <div className="flex gap-4">
-            <button className="bg-comic-red text-white border-2 border-black px-8 py-3 font-black text-xl uppercase italic shadow-[4px_4px_0px_0px_black] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_black] transition-all">
-              Read Bio
-            </button>
+          <div className="flex flex-wrap gap-4">
+            <Link to="/about" className="bg-comic-red text-white border-2 border-black px-8 py-3 font-black text-xl uppercase italic shadow-[4px_4px_0px_0px_black] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_black] transition-all">
+              Read the Origin Story
+            </Link>
 
             {/* Social Icons */}
             <div className="flex gap-2">
-              {SOCIAL_LINKS.map((link, i) => (
+              {socialProfiles.map((link) => (
                 <a
-                  key={i}
+                  key={link.label}
+                  aria-label={link.label}
                   href={link.href}
                   className="p-3 border-2 border-black bg-white text-black hover:bg-comic-yellow transition-colors flex items-center justify-center min-w-12.5"
                 >
-                  {link.type === "devicon" ? (
-                    <i className={`${link.iconClass} text-2xl`}></i>
-                  ) : (
-                    // @ts-expect-error - lucide-react icon component typing
-                    <link.icon size={24} strokeWidth={2.5} />
-                  )}
+                  <i className={`${link.icon} text-2xl`} />
                 </a>
               ))}
+              <a aria-label="Email Abdullah" href={emailLink} className="p-3 border-2 border-black bg-white hover:bg-comic-yellow flex items-center">
+                <Mail size={24} />
+              </a>
             </div>
           </div>
         </div>
@@ -116,11 +98,11 @@ export default function Home() {
 
             <div className="p-4 border-t-2 border-black bg-white">
               <h3 className="font-black text-3xl leading-none text-black italic">
-                THE ARCHITECT
+                THE 32-MICROSECOND CAPER
               </h3>
               <div className="flex justify-between items-end mt-2 text-black">
                 <span className="text-xs font-mono font-bold bg-black text-white px-1">
-                  STM32 / RTOS / C++
+                  STM32 / RASPBERRY PI CM4
                 </span>
                 <Barcode className="opacity-100" />
               </div>
@@ -144,7 +126,7 @@ export default function Home() {
 
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest hidden md:block">
-              // UPDATED: {new Date().toLocaleDateString()}
+              ISSUES 001–003
             </span>
             <div className="h-1 w-12 bg-black md:hidden"></div>
           </div>

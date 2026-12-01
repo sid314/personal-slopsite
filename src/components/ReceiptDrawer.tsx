@@ -1,3 +1,4 @@
+import { emailLink } from "../data/contact";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
@@ -32,6 +33,7 @@ export default function ReceiptDrawer({
             {/* Header */}
             <div className="bg-zinc-100 p-6 border-b-2 border-dashed border-gray-300 relative">
               <button
+                aria-label="Close receipt"
                 onClick={onClose}
                 className="absolute top-4 right-4 p-2 hover:bg-gray-200 rounded-full transition-colors"
               >
@@ -55,10 +57,10 @@ export default function ReceiptDrawer({
                 <div className="space-y-3">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="font-bold">1x EMBEDDED ENGINEER</p>
-                      <p className="text-xs text-gray-500">SKU: STM32-EXP</p>
+                      <p className="font-bold">1× EMBEDDED SYSTEMS INTERN</p>
+                      <p className="text-xs text-gray-500">SKU: STM32 · RESEARCH EDITION</p>
                     </div>
-                    <span className="font-bold">HIRE</span>
+                    <span className="font-bold">ENQUIRE</span>
                   </div>
                 </div>
               </div>
@@ -72,7 +74,7 @@ export default function ReceiptDrawer({
             {/* Footer */}
             <div className="p-6 bg-zinc-100 border-t-2 border-black">
               <a
-                href="mailto:your@email.com"
+                href={emailLink}
                 className="block w-full bg-black text-white text-center py-4 font-black text-lg hover:bg-comic-blue transition-colors shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] hover:-translate-y-1"
               >
                 PROCEED TO CHECKOUT

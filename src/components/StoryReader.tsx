@@ -1,4 +1,4 @@
-import { BookOpen, ArrowDown, Scissors } from "lucide-react";
+import { BookOpen, ArrowDown } from "lucide-react";
 import StoryPage from "./StoryPage";
 import { TIMELINE } from "../data/timeline";
 
@@ -23,7 +23,7 @@ export default function StoryReader() {
         <div className="space-y-24 pb-12">
           {TIMELINE.map((event, i) => (
             <StoryPage
-              key={i}
+              key={event.title}
               data={event}
               pageIndex={i}
               totalPages={TIMELINE.length}
@@ -43,36 +43,6 @@ export default function StoryReader() {
             </div>
           </div>
 
-          {/* 2. The "Future" Blueprint Card */}
-          <div className="w-full max-w-xl mx-auto bg-[#005bb5] border-4 border-white shadow-[8px_8px_0px_black] p-8 text-white relative overflow-hidden group cursor-pointer hover:scale-[1.02] transition-transform">
-            {/* Blueprint Grid Background */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:20px_20px]"></div>
-
-            {/* Decorative "Draft" Stamp */}
-            <div className="absolute top-4 right-4 border-2 border-white/30 px-2 text-[10px] font-mono tracking-widest opacity-50 rotate-12">
-              DRAFT_V2.0
-            </div>
-
-            <div className="relative z-10 text-center space-y-4">
-              <h3 className="font-black text-3xl uppercase italic tracking-widest border-b-2 border-white/20 pb-4 inline-block">
-                Phase 3: <br /> The Next Arc
-              </h3>
-
-              <p className="font-mono text-sm md:text-base text-blue-100 max-w-sm mx-auto">
-                // TODO: Initialize new role.
-                <br />
-                // WAITING FOR INPUT...
-              </p>
-
-              {/* Dotted "Cut Here" Coupon Line */}
-              <div className="border-t-2 border-dashed border-white/40 mt-6 pt-6 flex items-center justify-center gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
-                <Scissors size={18} />
-                <span className="text-xs font-bold tracking-widest uppercase">
-                  Click to Initialize Interview
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

@@ -4,7 +4,7 @@ import type { Project } from "../data/projects";
 
 export default function ComicCover({ item }: { item: Project }) {
   return (
-    <motion.div whileHover={{ y: -10 }} className="group cursor-pointer h-full">
+    <motion.a href={item.href} aria-label={`Open ${item.title}`} whileHover={{ y: -10 }} className="group block h-full">
       <div className="comic-cover aspect-2/3 flex flex-col mb-4 h-full">
         {/* Top Strip */}
         <div className="bg-black text-white px-3 py-1 text-[10px] font-bold flex justify-between uppercase">
@@ -32,7 +32,7 @@ export default function ComicCover({ item }: { item: Project }) {
 
         {/* Bottom Strip */}
         <div className="bg-white p-3 relative">
-          <p className="text-xs text-black font-bold leading-tight line-clamp-2 border-l-2 border-gray-300 pl-2 mb-3">
+          <p className="text-xs text-black font-bold leading-tight border-l-2 border-gray-300 pl-2 mb-3">
             {item.desc}
           </p>
           <div className="mt-auto flex justify-between items-center">
@@ -41,6 +41,6 @@ export default function ComicCover({ item }: { item: Project }) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </motion.a>
   );
 }

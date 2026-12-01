@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Cpu, Mail, Star } from "lucide-react";
+import { Mail, Star } from "lucide-react";
 import Navbar from "../components/Navbar";
+import Sketchbook from "../components/Sketchbook";
 import Footer from "../components/Footer";
 import ReceiptDrawer from "../components/ReceiptDrawer";
 import ComicCover from "../components/ComicCover";
@@ -78,23 +79,7 @@ export default function Home() {
               <span>$0.00</span>
             </div>
 
-            <div className="grow bg-comic-blue relative flex items-center justify-center overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,white_1px,transparent_1px)] bg-size-[10px_10px] opacity-20" />
-              <Cpu
-                size={140}
-                strokeWidth={1.5}
-                className="text-white drop-shadow-[4px_4px_0px_black]"
-              />
-              <div className="absolute top-8 left-8 bg-white border-2 border-black px-4 py-2 rounded-[50%] rounded-bl-none shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)]">
-                <p className="text-xs font-black leading-tight text-center">
-                  NO <br />
-                  HAL!
-                </p>
-              </div>
-              <div className="absolute bottom-4 right-4 bg-comic-red text-white px-3 py-1 font-black text-2xl border-2 border-black -rotate-6 shadow-[3px_3px_0px_0px_black]">
-                POW!
-              </div>
-            </div>
+            <Sketchbook />
 
             <div className="p-4 border-t-2 border-black bg-white">
               <h3 className="font-black text-3xl leading-none text-black italic">
